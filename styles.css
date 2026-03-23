@@ -1,0 +1,2063 @@
+:root {
+  --bg: #08101b;
+  --surface: rgba(10, 19, 35, 0.78);
+  --surface-soft: rgba(16, 27, 48, 0.88);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --text: #f2f5fb;
+  --muted: #9fb0ca;
+  --accent: #4ef2c2;
+  --accent-sky: #59c6ff;
+  --accent-amber: #ffbf66;
+  --accent-coral: #ff7a66;
+  --shadow: 0 24px 60px rgba(2, 8, 20, 0.38);
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-sm: 14px;
+  --container: min(1180px, calc(100vw - 32px));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(89, 198, 255, 0.18), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(255, 191, 102, 0.16), transparent 26%),
+    linear-gradient(180deg, #07111d 0%, #091220 32%, #0b1424 100%);
+  font-family: "Sora", "Segoe UI", sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  width: var(--container);
+  margin: 0 auto;
+}
+
+.bg-orb,
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bg-orb {
+  filter: blur(80px);
+  opacity: 0.5;
+}
+
+.bg-orb--one {
+  top: -160px;
+  left: -120px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: rgba(78, 242, 194, 0.16);
+}
+
+.bg-orb--two {
+  top: 34%;
+  right: -140px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: rgba(255, 122, 102, 0.15);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 90%);
+}
+
+.hero {
+  position: relative;
+  padding: 20px 0 24px;
+}
+
+.topbar {
+  position: sticky;
+  top: 12px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 22px;
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  backdrop-filter: blur(18px);
+  background: rgba(8, 16, 27, 0.58);
+  box-shadow: var(--shadow);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #041017;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-sky) 100%);
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-copy strong,
+.topbar-links a,
+.section-heading h2,
+.hero-copy h1,
+.showcase-panel h2,
+.collection-card h3,
+.sidebar-card h3,
+.game-shell__head h3,
+.game-card__head h3,
+.list-button strong,
+.recent-button strong,
+.word-display strong,
+.challenge-card h3,
+.leaderboard-card h3,
+.achievement-card h4,
+.rank-row strong,
+.favorite-toggle.is-active {
+  font-family: "Chakra Petch", sans-serif;
+}
+
+.brand-copy small,
+.topbar-links,
+.hero-text,
+.section-text,
+.collection-card p,
+.game-shell__hint,
+.game-shell__status,
+.game-card__desc,
+.control-list,
+.footer,
+.list-button small,
+.recent-button small,
+.stat-card span,
+.meta-card span,
+.collection-card span,
+.stack-card span,
+.word-hint,
+.tic-status,
+.challenge-copy,
+.challenge-status,
+.rank-row small,
+.achievement-card p,
+.game-card__metrics,
+.empty-state,
+.search-box,
+.leaderboard-empty,
+.favorite-empty {
+  color: var(--muted);
+}
+
+.topbar-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.topbar-links a {
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.topbar-links a:hover {
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+  gap: 28px;
+  align-items: stretch;
+  padding-top: 44px;
+}
+
+.hero-copy,
+.toolbar,
+.game-card,
+.player-shell,
+.collection-card,
+.sidebar-card,
+.meta-card,
+.showcase-panel,
+.stack-card,
+.challenge-card,
+.leaderboard-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+.hero-copy {
+  padding: 34px;
+  border-radius: var(--radius-lg);
+}
+
+.eyebrow,
+.section-kicker,
+.panel-kicker,
+.game-shell__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  max-width: 14ch;
+  font-size: clamp(2.5rem, 5vw, 4.7rem);
+  line-height: 0.96;
+}
+
+.hero-text {
+  max-width: 62ch;
+  margin: 18px 0 0;
+}
+
+.hero-actions,
+.section-actions,
+.challenge-actions,
+.game-card__actions,
+.word-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.primary-button,
+.secondary-button,
+.mini-button,
+.control-button,
+.inline-button,
+.chip,
+.list-button,
+.recent-button,
+.memory-card,
+.tic-cell,
+.reflex-target,
+.favorite-toggle,
+.favorite-icon,
+.simon-pad,
+.mine-cell,
+.code-submit,
+.challenge-play {
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.primary-button,
+.secondary-button,
+.mini-button,
+.control-button,
+.inline-button,
+.chip,
+.favorite-toggle,
+.favorite-icon,
+.code-submit {
+  border: 0;
+  cursor: pointer;
+}
+
+.primary-button,
+.secondary-button,
+.favorite-toggle {
+  padding: 14px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.primary-button {
+  color: #07111d;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-sky) 100%);
+  box-shadow: 0 14px 30px rgba(78, 242, 194, 0.2);
+}
+
+.secondary-button,
+.favorite-toggle {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.favorite-toggle.is-active,
+.favorite-icon.is-active,
+.mini-button--primary,
+.game-pill,
+.badge-pill,
+.word-pill--good,
+.rank-badge {
+  color: #07111d;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-amber) 100%);
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.mini-button:hover,
+.control-button:hover,
+.inline-button:hover,
+.chip:hover,
+.memory-card:hover,
+.tic-cell:hover,
+.reflex-target:hover,
+.favorite-toggle:hover,
+.favorite-icon:hover,
+.code-submit:hover,
+.simon-pad:hover,
+.mine-cell:hover,
+.list-button:hover,
+.recent-button:hover {
+  transform: translateY(-2px);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.stat-card,
+.meta-card,
+.merge-scorecard,
+.achievement-card,
+.rank-row {
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.stat-card strong,
+.meta-card strong,
+.merge-scorecard strong,
+.achievement-card h4 {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.2rem;
+}
+
+.hero-showcase {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.showcase-panel {
+  position: relative;
+  overflow: hidden;
+  min-height: 280px;
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at top right, rgba(89, 198, 255, 0.24), transparent 30%),
+    linear-gradient(135deg, rgba(10, 19, 35, 0.96) 0%, rgba(17, 30, 53, 0.92) 100%);
+  animation: floaty 8s ease-in-out infinite;
+}
+
+.showcase-panel::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  bottom: -60px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(78, 242, 194, 0.18), transparent 65%);
+}
+
+.showcase-panel h2 {
+  margin: 0;
+  max-width: 10ch;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1;
+}
+
+.showcase-panel p {
+  max-width: 34ch;
+  margin-top: 12px;
+}
+
+.panel-tags,
+.challenge-badges,
+.word-pills,
+.game-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.panel-tags {
+  margin-top: 20px;
+}
+
+.panel-tags span,
+.chip,
+.game-pill,
+.difficulty-pill,
+.word-pill,
+.badge-pill,
+.daily-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.panel-tags span,
+.badge-pill--subtle,
+.daily-tag,
+.word-pill,
+.rank-badge--soft {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.showcase-stack {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.stack-card {
+  padding: 18px;
+  border-radius: 22px;
+  min-height: 126px;
+}
+
+.stack-card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.14rem;
+}
+
+.stack-card--teal {
+  background: linear-gradient(135deg, rgba(9, 22, 29, 0.95), rgba(21, 68, 66, 0.9));
+}
+
+.stack-card--amber {
+  background: linear-gradient(135deg, rgba(33, 22, 10, 0.95), rgba(102, 58, 16, 0.9));
+}
+
+.stack-card--coral {
+  background: linear-gradient(135deg, rgba(38, 14, 16, 0.95), rgba(112, 37, 36, 0.9));
+}
+
+.section {
+  padding: 42px 0 18px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.section-heading--actions {
+  align-items: center;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+.section-heading .section-text {
+  max-width: 56ch;
+  margin: 0;
+}
+
+.challenge-grid,
+.leaderboard-shell,
+.collection-grid,
+.player-shell {
+  display: grid;
+  gap: 18px;
+}
+
+.challenge-grid {
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+}
+
+.challenge-card,
+.leaderboard-card,
+.collection-card,
+.sidebar-card {
+  padding: 22px;
+  border-radius: 24px;
+}
+
+.challenge-card--primary {
+  background:
+    radial-gradient(circle at top right, rgba(255, 191, 102, 0.18), transparent 28%),
+    linear-gradient(135deg, rgba(12, 22, 39, 0.96), rgba(17, 29, 52, 0.92));
+}
+
+.challenge-copy {
+  margin: 0 0 16px;
+}
+
+.progress-track {
+  position: relative;
+  height: 14px;
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.progress-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-amber) 100%);
+  transition: width 220ms ease;
+}
+
+.challenge-status {
+  min-height: 28px;
+  margin: 14px 0 0;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+  gap: 16px;
+  padding: 18px;
+  border-radius: 24px;
+}
+
+.search-box {
+  display: grid;
+  gap: 8px;
+}
+
+.search-box input,
+.word-form input,
+.code-form input,
+.typing-panel input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+  outline: none;
+}
+
+.search-box input:focus,
+.word-form input:focus,
+.code-form input:focus,
+.typing-panel input:focus {
+  border-color: rgba(78, 242, 194, 0.5);
+  box-shadow: 0 0 0 3px rgba(78, 242, 194, 0.08);
+}
+
+.genre-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-content: center;
+}
+
+.chip {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.chip.is-active {
+  color: #07111d;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-amber) 100%);
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.game-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 320px;
+  padding: 20px;
+  border-radius: 24px;
+}
+
+.game-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.16), transparent 28%),
+    radial-gradient(circle at top right, var(--card-glow, rgba(78, 242, 194, 0.28)), transparent 36%);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.game-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.game-card:hover,
+.game-card.is-active {
+  transform: translateY(-4px);
+  border-color: rgba(78, 242, 194, 0.42);
+}
+
+.game-card__top {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.game-card__cover {
+  width: 100%;
+  height: 118px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--card-start, rgba(78, 242, 194, 0.25)), var(--card-end, rgba(89, 198, 255, 0.2)));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.game-card__head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.game-card__head h3 {
+  margin: 8px 0 0;
+  font-size: 1.28rem;
+  line-height: 1.1;
+}
+
+.game-card__desc {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.game-card__metrics {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.86rem;
+}
+
+.game-card__actions {
+  margin-top: auto;
+}
+
+.mini-button {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-weight: 700;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.difficulty-pill {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.favorite-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.favorite-icon.is-active {
+  box-shadow: 0 10px 20px rgba(78, 242, 194, 0.2);
+}
+
+.empty-state {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.player-shell {
+  grid-template-columns: minmax(0, 1.3fr) 320px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.player-stage-wrap {
+  display: grid;
+  gap: 16px;
+}
+
+.player-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.player-stage {
+  min-height: 620px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at top right, rgba(89, 198, 255, 0.12), transparent 22%),
+    linear-gradient(180deg, rgba(8, 16, 29, 0.96), rgba(7, 14, 24, 0.98));
+}
+
+.player-sidebar {
+  display: grid;
+  gap: 16px;
+}
+
+.sidebar-card h3,
+.leaderboard-card h3,
+.challenge-card h3 {
+  margin-top: 0;
+  margin-bottom: 14px;
+  font-size: 1.2rem;
+}
+
+.control-list {
+  display: grid;
+  gap: 12px;
+  padding-left: 18px;
+  margin: 0;
+}
+
+.control-list li::marker {
+  color: var(--accent);
+}
+
+.quick-picks,
+.recent-list,
+.leaderboard-list,
+.continue-grid,
+.achievement-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.list-button,
+.recent-button,
+.continue-button {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  color: var(--text);
+  text-align: left;
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+}
+
+.list-button:hover,
+.recent-button:hover,
+.continue-button:hover {
+  transform: translateX(2px);
+  border-color: rgba(78, 242, 194, 0.36);
+}
+
+.leaderboard-shell {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+}
+
+.rank-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.rank-badge,
+.rank-badge--soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.rank-row strong {
+  display: block;
+  font-size: 1.1rem;
+}
+
+.rank-score {
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.achievement-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.achievement-card {
+  min-height: 124px;
+}
+
+.achievement-card h4 {
+  margin: 0 0 8px;
+}
+
+.achievement-card.is-unlocked {
+  border-color: rgba(78, 242, 194, 0.32);
+  background: linear-gradient(135deg, rgba(17, 39, 46, 0.92), rgba(13, 30, 46, 0.9));
+}
+
+.collection-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.collection-card:nth-child(1) {
+  background: linear-gradient(135deg, rgba(16, 31, 47, 0.92), rgba(27, 73, 78, 0.88));
+}
+
+.collection-card:nth-child(2) {
+  background: linear-gradient(135deg, rgba(40, 28, 13, 0.92), rgba(92, 61, 18, 0.88));
+}
+
+.collection-card:nth-child(3) {
+  background: linear-gradient(135deg, rgba(38, 16, 17, 0.92), rgba(96, 41, 36, 0.88));
+}
+
+.footer {
+  padding: 28px 0 56px;
+}
+
+.game-shell {
+  display: grid;
+  gap: 16px;
+  min-height: 100%;
+}
+
+.game-shell__head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.game-shell__head h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.game-shell__hint {
+  margin: 0;
+  max-width: 34ch;
+  text-align: right;
+}
+
+.game-shell__status {
+  margin: 0;
+  min-height: 28px;
+}
+
+.game-shell__body {
+  display: grid;
+  gap: 16px;
+}
+
+.game-canvas {
+  width: 100%;
+  aspect-ratio: 12 / 7;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(9, 16, 28, 0.96), rgba(4, 10, 18, 0.98));
+}
+
+.memory-board,
+.mine-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mine-board {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.memory-card,
+.mine-cell {
+  position: relative;
+  min-height: 92px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  color: var(--text);
+  background: linear-gradient(135deg, rgba(20, 32, 52, 0.98), rgba(13, 24, 41, 0.94));
+  cursor: pointer;
+}
+
+.mine-cell {
+  min-height: 70px;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.mine-cell.is-open {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mine-cell.is-bomb {
+  background: linear-gradient(135deg, rgba(255, 122, 102, 0.92), rgba(146, 45, 45, 0.92));
+}
+
+.memory-card span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.memory-card::before {
+  content: "PLAY";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  transition: opacity 140ms ease;
+}
+
+.memory-card.is-open,
+.memory-card.is-match {
+  background: linear-gradient(135deg, rgba(40, 130, 112, 0.95), rgba(22, 77, 96, 0.95));
+}
+
+.memory-card.is-open span,
+.memory-card.is-match span {
+  opacity: 1;
+}
+
+.memory-card.is-open::before,
+.memory-card.is-match::before {
+  opacity: 0;
+}
+
+.memory-card.is-match {
+  pointer-events: none;
+}
+
+.merge-shell,
+.tic-panel,
+.reflex-panel,
+.word-panel,
+.simon-panel,
+.code-panel,
+.typing-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.merge-header,
+.tic-toolbar,
+.reflex-toolbar,
+.word-toolbar,
+.code-toolbar,
+.typing-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.merge-scorecard {
+  min-width: 120px;
+}
+
+.merge-scorecard span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.merge-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.merge-cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #07111d;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.merge-cell.is-empty {
+  color: transparent;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.merge-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  gap: 10px;
+  justify-content: center;
+}
+
+.merge-controls button,
+.inline-button,
+.code-submit {
+  padding: 12px 14px;
+  border-radius: 14px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.merge-controls .control-button--wide {
+  grid-column: 1 / -1;
+}
+
+.tic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tic-cell {
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--text);
+  background: linear-gradient(135deg, rgba(20, 31, 52, 0.96), rgba(11, 22, 37, 0.92));
+  cursor: pointer;
+}
+
+.reflex-arena {
+  position: relative;
+  min-height: 400px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at center, rgba(78, 242, 194, 0.08), transparent 34%),
+    linear-gradient(180deg, rgba(7, 14, 24, 0.98), rgba(9, 18, 31, 0.95));
+}
+
+.reflex-target {
+  position: absolute;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 0;
+  color: #07111d;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-amber) 100%);
+  box-shadow: 0 12px 24px rgba(78, 242, 194, 0.24);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.word-display,
+.code-history,
+.typing-panel__card,
+.simon-board {
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.word-display strong {
+  display: block;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: 0.18em;
+}
+
+.word-pill,
+.badge-pill,
+.daily-tag,
+.rank-badge,
+.rank-badge--soft {
+  justify-content: center;
+}
+
+.word-pill--good {
+  font-weight: 700;
+}
+
+.simon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.simon-pad {
+  min-height: 120px;
+  border: 0;
+  border-radius: 24px;
+  cursor: pointer;
+  opacity: 0.76;
+}
+
+.simon-pad[data-pad="0"] { background: linear-gradient(135deg, #4ef2c2, #2fa08c); }
+.simon-pad[data-pad="1"] { background: linear-gradient(135deg, #59c6ff, #386ef2); }
+.simon-pad[data-pad="2"] { background: linear-gradient(135deg, #ffbf66, #d77e25); }
+.simon-pad[data-pad="3"] { background: linear-gradient(135deg, #ff7a66, #d84252); }
+
+.simon-pad.is-lit {
+  opacity: 1;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14), 0 18px 30px rgba(255, 255, 255, 0.14);
+}
+
+.code-form,
+.typing-form {
+  display: flex;
+  gap: 12px;
+}
+
+.code-log {
+  display: grid;
+  gap: 10px;
+}
+
+.code-row {
+  display: grid;
+  grid-template-columns: minmax(70px, auto) 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.code-row strong {
+  letter-spacing: 0.22em;
+}
+
+.typing-panel__word {
+  display: block;
+  margin-top: 8px;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.status-positive {
+  color: var(--accent);
+}
+
+.status-negative {
+  color: var(--accent-coral);
+}
+
+.status-neutral {
+  color: var(--muted);
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@media (max-width: 1080px) {
+  .hero-grid,
+  .player-shell,
+  .collection-grid,
+  .leaderboard-shell,
+  .challenge-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .game-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .player-meta,
+  .hero-stats,
+  .achievement-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar,
+  .section-heading,
+  .toolbar,
+  .game-shell__head,
+  .merge-header,
+  .tic-toolbar,
+  .reflex-toolbar,
+  .word-toolbar,
+  .code-toolbar,
+  .typing-toolbar,
+  .word-form,
+  .code-form,
+  .typing-form,
+  .section-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .topbar {
+    position: static;
+    padding: 16px;
+  }
+
+  .topbar-links {
+    flex-wrap: wrap;
+  }
+
+  .hero-copy,
+  .showcase-panel,
+  .player-shell,
+  .toolbar,
+  .sidebar-card,
+  .collection-card,
+  .player-stage,
+  .challenge-card,
+  .leaderboard-card {
+    padding: 18px;
+  }
+
+  .hero-stats,
+  .showcase-stack,
+  .game-grid,
+  .collection-grid,
+  .memory-board,
+  .player-meta,
+  .achievement-grid,
+  .continue-grid,
+  .mine-board,
+  .simon-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .player-stage {
+    min-height: 540px;
+  }
+
+  .merge-controls {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .game-card {
+    min-height: auto;
+  }
+
+  .rank-row {
+    grid-template-columns: auto 1fr;
+  }
+
+  .rank-score {
+    grid-column: 2;
+  }
+}
+
+.status-neutral {
+  color: var(--muted);
+}
+
+.mini-button,
+.detail-actions .secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.showcase-panel--media {
+  display: grid;
+  gap: 18px;
+  padding: 22px;
+}
+
+.showcase-preview,
+.detail-canvas-shell {
+  position: relative;
+  overflow: hidden;
+  min-height: 280px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.showcase-preview__canvas,
+.detail-canvas,
+.detail-thumb canvas,
+.game-card__cover {
+  width: 100%;
+  height: 100%;
+}
+
+.showcase-copy {
+  display: grid;
+  gap: 10px;
+}
+
+.showcase-copy h2 {
+  max-width: none;
+}
+
+.showcase-copy p {
+  margin: 0;
+  max-width: 46ch;
+}
+
+.hero--detail {
+  padding-bottom: 8px;
+}
+
+.detail-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(340px, 1.04fr);
+  gap: 24px;
+  align-items: start;
+  padding-top: 44px;
+}
+
+.detail-intro {
+  min-height: 100%;
+}
+
+.detail-actions .favorite-toggle,
+.detail-actions .secondary-button {
+  min-height: 52px;
+}
+
+.detail-media {
+  display: grid;
+  gap: 16px;
+}
+
+.detail-preview {
+  padding: 20px;
+}
+
+.detail-canvas-shell {
+  min-height: 360px;
+}
+
+.detail-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.detail-thumb {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  color: var(--text);
+  text-align: left;
+  background: rgba(8, 16, 29, 0.66);
+  cursor: pointer;
+}
+
+.detail-thumb:hover,
+.detail-thumb.is-active {
+  transform: translateY(-2px);
+  border-color: rgba(78, 242, 194, 0.36);
+}
+
+.detail-thumb canvas {
+  min-height: 120px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.detail-thumb__copy {
+  display: grid;
+  gap: 4px;
+}
+
+.detail-thumb__copy strong {
+  font-family: "Chakra Petch", sans-serif;
+}
+
+.detail-thumb__copy small {
+  color: var(--muted);
+}
+
+.detail-sidebar {
+  gap: 16px;
+}
+
+.detail-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.detail-info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.detail-info-card {
+  min-height: 220px;
+}
+
+.detail-info-card h3 {
+  margin-top: 10px;
+  margin-bottom: 12px;
+  font-size: 1.6rem;
+}
+
+@media (max-width: 1100px) {
+  .detail-hero,
+  .detail-info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .detail-hero {
+    align-items: stretch;
+  }
+
+  .detail-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .showcase-panel--media,
+  .detail-preview {
+    padding: 18px;
+  }
+
+  .showcase-preview,
+  .detail-canvas-shell {
+    min-height: 240px;
+  }
+
+  .detail-info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .detail-hero,
+  .detail-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-thumb {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-thumb canvas {
+    min-height: 170px;
+  }
+}
+
+.toolbar--discover {
+  grid-template-columns: minmax(260px, 1.2fr) 220px minmax(0, 1fr);
+  align-items: end;
+}
+
+.sort-box {
+  display: grid;
+  gap: 8px;
+}
+
+.sort-box span {
+  color: var(--muted);
+}
+
+.sort-box select,
+.review-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+  outline: none;
+  font: inherit;
+}
+
+.sort-box select:focus,
+.review-form textarea:focus {
+  border-color: rgba(78, 242, 194, 0.5);
+  box-shadow: 0 0 0 3px rgba(78, 242, 194, 0.08);
+}
+
+.profile-shell,
+.review-shell {
+  display: grid;
+  gap: 18px;
+}
+
+.profile-shell {
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+}
+
+.profile-main {
+  background:
+    radial-gradient(circle at top right, rgba(78, 242, 194, 0.16), transparent 28%),
+    linear-gradient(135deg, rgba(10, 19, 35, 0.96), rgba(18, 31, 52, 0.92));
+}
+
+.profile-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.profile-metric-card span {
+  color: var(--muted);
+}
+
+.activity-feed,
+.review-list {
+  display: grid;
+  gap: 12px;
+}
+
+.activity-row,
+.review-card {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.activity-row strong,
+.review-card__head strong,
+.rating-summary__score {
+  font-family: "Chakra Petch", sans-serif;
+}
+
+.activity-row small,
+.review-card__head span,
+.rating-summary__meta small,
+.rating-chip small,
+.review-empty {
+  color: var(--muted);
+}
+
+.activity-row .badge-pill {
+  justify-self: start;
+}
+
+.player-meta,
+.detail-stats {
+  grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+}
+
+.player-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.player-actions .secondary-button {
+  min-height: 48px;
+}
+
+.player-shell.is-theater {
+  position: fixed;
+  inset: 18px;
+  z-index: 60;
+  overflow: auto;
+  background: rgba(8, 14, 25, 0.98);
+}
+
+.rating-chip {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.rating-stars {
+  font-family: "Chakra Petch", sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--accent-amber);
+}
+
+.rating-stars--large {
+  font-size: 1.35rem;
+}
+
+.rating-summary {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.rating-summary__score {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  line-height: 1;
+}
+
+.rating-summary__meta {
+  display: grid;
+  gap: 6px;
+}
+
+.review-shell {
+  grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.08fr);
+}
+
+.review-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.review-form {
+  display: grid;
+  gap: 14px;
+}
+
+.review-form__head,
+.review-form__actions,
+.review-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.star-picker {
+  display: flex;
+  gap: 8px;
+}
+
+.star-button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  color: rgba(255, 191, 102, 0.42);
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+
+.star-button:hover,
+.star-button.is-active {
+  color: var(--accent-amber);
+  border-color: rgba(255, 191, 102, 0.34);
+  background: rgba(255, 191, 102, 0.08);
+  transform: translateY(-2px);
+}
+
+.review-card__head {
+  align-items: start;
+}
+
+.review-card p {
+  margin: 0;
+}
+
+.review-empty {
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+@media (max-width: 1180px) {
+  .toolbar--discover,
+  .profile-shell,
+  .review-shell,
+  .profile-card-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .toolbar--discover .genre-chips {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .toolbar--discover,
+  .profile-shell,
+  .review-shell,
+  .profile-card-grid,
+  .rating-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .review-form__head,
+  .review-form__actions,
+  .review-card__head {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .star-picker {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 720px) {
+  .player-shell.is-theater {
+    inset: 10px;
+  }
+
+  .player-actions,
+  .detail-actions {
+    width: 100%;
+  }
+
+  .player-actions .secondary-button,
+  .detail-actions .secondary-button,
+  .detail-actions .favorite-toggle,
+  .detail-actions .primary-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* DINH KHOI wide upgrade */
+:root {
+  --container: min(1440px, calc(100vw - 40px));
+}
+
+.topbar {
+  gap: 20px;
+}
+
+.topbar-audio {
+  white-space: nowrap;
+}
+
+.hero--wide {
+  padding-top: 18px;
+}
+
+.hero-grid--wide,
+.detail-hero--wide {
+  grid-template-columns: minmax(0, 1.14fr) minmax(420px, 0.86fr);
+  gap: 32px;
+}
+
+.hero-copy--wide,
+.detail-intro--wide {
+  padding: 38px;
+}
+
+.hero-copy--wide h1 {
+  max-width: 16ch;
+  font-size: clamp(2.8rem, 4.4vw, 5.2rem);
+}
+
+.hero-stats--wide,
+.detail-stats--wide {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.showcase-panel--wide,
+.detail-preview--wide {
+  min-height: 0;
+}
+
+.showcase-preview--wide,
+.detail-canvas-shell--wide {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(6, 13, 23, 0.96), rgba(10, 18, 31, 0.98));
+}
+
+.showcase-preview__canvas,
+.detail-canvas {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+.section--leaderboard {
+  padding-top: 8px;
+}
+
+.leaderboard-trio {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.9fr) minmax(0, 0.92fr);
+  gap: 18px;
+}
+
+.leaderboard-card--featured {
+  background:
+    radial-gradient(circle at top right, rgba(78, 242, 194, 0.14), transparent 35%),
+    linear-gradient(135deg, rgba(11, 24, 40, 0.96), rgba(16, 31, 47, 0.94));
+}
+
+.collection-grid--wide {
+  grid-template-columns: 1.08fr 1fr 1fr;
+}
+
+.profile-shell--wide {
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: 18px;
+}
+
+.player-name-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.player-name-form input {
+  min-width: 0;
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.game-grid--wide {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.game-card__cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+.player-shell--wide {
+  grid-template-columns: minmax(0, 1.46fr) 340px;
+}
+
+.player-stage--wide,
+.player-stage {
+  min-height: 760px;
+}
+
+.game-canvas {
+  aspect-ratio: 16 / 9;
+  min-height: min(74vh, 760px);
+}
+
+.detail-player-shell.player-shell--wide {
+  grid-template-columns: minmax(0, 1.44fr) 336px;
+}
+
+.detail-gallery--wide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.review-shell--wide {
+  grid-template-columns: minmax(360px, 0.92fr) minmax(0, 1.08fr);
+}
+
+.profile-card-grid,
+.achievement-grid[data-meta-grid] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1280px) {
+  .game-grid--wide {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .leaderboard-trio,
+  .hero-grid--wide,
+  .detail-hero--wide,
+  .profile-shell--wide,
+  .player-shell--wide,
+  .detail-player-shell.player-shell--wide {
+    grid-template-columns: 1fr;
+  }
+
+  .player-stage--wide,
+  .player-stage {
+    min-height: 700px;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --container: calc(100vw - 24px);
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .topbar-links {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-stats--wide,
+  .detail-stats--wide,
+  .game-grid--wide,
+  .collection-grid--wide,
+  .leaderboard-trio,
+  .profile-card-grid,
+  .achievement-grid[data-meta-grid],
+  .detail-gallery--wide {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .player-name-form {
+    grid-template-columns: 1fr;
+  }
+
+  .player-stage--wide,
+  .player-stage,
+  .game-canvas {
+    min-height: 520px;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-copy--wide,
+  .detail-intro--wide,
+  .showcase-panel--wide,
+  .detail-preview--wide,
+  .player-shell,
+  .leaderboard-card,
+  .collection-card,
+  .sidebar-card,
+  .challenge-card {
+    padding: 22px;
+  }
+
+  .hero-stats--wide,
+  .detail-stats--wide,
+  .game-grid--wide,
+  .collection-grid--wide,
+  .leaderboard-trio,
+  .profile-card-grid,
+  .achievement-grid[data-meta-grid],
+  .detail-gallery--wide,
+  .review-shell--wide {
+    grid-template-columns: 1fr;
+  }
+
+  .player-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .player-stage--wide,
+  .player-stage,
+  .game-canvas {
+    min-height: 380px;
+  }
+}

@@ -1,0 +1,212 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trang chi tiết game của ĐÌNH KHÔI Arcade với gameplay playable 16:9, sound synth, rating local và review riêng.">
+  <title>ĐÌNH KHÔI Arcade | Game Detail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-orb bg-orb--one"></div>
+  <div class="bg-orb bg-orb--two"></div>
+  <div class="bg-grid"></div>
+
+  <header class="hero hero--detail hero--wide">
+    <nav class="topbar container">
+      <a class="brand" href="index.html#top">
+        <span class="brand-mark">DK</span>
+        <span class="brand-copy">
+          <strong>ĐÌNH KHÔI Arcade</strong>
+          <small>Game detail & playable stage 16:9</small>
+        </span>
+      </a>
+
+      <div class="topbar-links">
+        <a href="index.html#leaderboard">BXH</a>
+        <a href="index.html#library">Portal</a>
+        <a href="#detail-player">Chơi ngay</a>
+        <a href="#reviews">Reviews</a>
+      </div>
+
+      <button class="secondary-button topbar-audio" type="button" data-detail-audio-toggle>Âm thanh bật</button>
+    </nav>
+
+    <section class="container detail-hero detail-hero--wide">
+      <div class="hero-copy detail-intro detail-intro--wide">
+        <p class="eyebrow">DINH KHOI GAME DETAIL</p>
+        <h1 data-detail-title>Đang tải game...</h1>
+        <p class="hero-text" data-detail-description>Đang dựng thông tin game.</p>
+        <div class="panel-tags">
+          <span data-detail-genre>Action</span>
+          <span data-detail-difficulty>Arcade</span>
+          <span data-detail-duration>2-4 phút</span>
+        </div>
+        <div class="hero-actions detail-actions">
+          <button class="primary-button" type="button" data-play-now>Chơi ngay</button>
+          <button class="favorite-toggle" type="button" data-detail-favorite>Lưu vào favorite</button>
+          <button class="secondary-button" type="button" data-detail-copy-link>Copy link</button>
+          <a class="secondary-button" href="index.html#library">Quay lại portal</a>
+        </div>
+        <div class="hero-stats detail-stats detail-stats--wide">
+          <article class="stat-card">
+            <span>Best local</span>
+            <strong data-detail-best>0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Lượt chơi</span>
+            <strong data-detail-plays>0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Local rating</span>
+            <strong data-detail-rating>0.0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Challenge target</span>
+            <strong data-detail-challenge>0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Players</span>
+            <strong data-detail-players>1 người</strong>
+          </article>
+        </div>
+      </div>
+
+      <div class="detail-media detail-media--wide">
+        <article class="showcase-panel detail-preview detail-preview--wide">
+          <span class="panel-kicker">16:9 GAMEPLAY PREVIEW</span>
+          <div class="detail-canvas-shell detail-canvas-shell--wide">
+            <canvas class="detail-canvas" data-detail-hero-canvas width="1280" height="720"></canvas>
+          </div>
+        </article>
+        <div class="detail-gallery detail-gallery--wide" data-detail-gallery></div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="container section" id="detail-player">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">PLAYABLE BUILD</p>
+          <h2>Chơi trực tiếp trên trang chi tiết</h2>
+        </div>
+        <p class="section-text">
+          Stage chơi được làm to hơn, ưu tiên 16:9 và có sound synth để cảm giác vào game rõ ràng hơn hẳn bản cũ.
+        </p>
+      </div>
+
+      <div class="player-shell detail-player-shell player-shell--wide" data-detail-player-shell>
+        <div class="player-stage-wrap">
+          <div class="player-meta">
+            <article class="meta-card">
+              <span>Điểm hiện tại</span>
+              <strong data-detail-current-score>0</strong>
+            </article>
+            <article class="meta-card">
+              <span>Best local</span>
+              <strong data-detail-best-score>0</strong>
+            </article>
+            <article class="meta-card">
+              <span>Release</span>
+              <strong data-detail-release>Core line</strong>
+            </article>
+            <article class="meta-card">
+              <span>Engine</span>
+              <strong data-detail-engine>arcade</strong>
+            </article>
+          </div>
+
+          <div class="player-actions">
+            <button class="secondary-button" type="button" data-detail-theater>Mở 16:9 lớn</button>
+            <button class="secondary-button" type="button" data-detail-copy-stage-link>Copy link game</button>
+            <a class="secondary-button" href="index.html#player">Mở player portal</a>
+          </div>
+
+          <div class="player-stage player-stage--wide" data-detail-player-root></div>
+        </div>
+
+        <aside class="player-sidebar detail-sidebar">
+          <article class="sidebar-card">
+            <h3>Điều khiển</h3>
+            <ul class="control-list" data-detail-controls></ul>
+          </article>
+          <article class="sidebar-card">
+            <h3>Feature highlights</h3>
+            <div class="word-pills" data-detail-features></div>
+          </article>
+          <article class="sidebar-card" data-detail-challenge-card></article>
+          <article class="sidebar-card">
+            <h3>Game liên quan</h3>
+            <div class="quick-picks" data-detail-related></div>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container section">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">INFO BLOCKS</p>
+          <h2>Metadata và định vị của game</h2>
+        </div>
+        <p class="section-text">
+          Layout kiểu game portal với card thông tin, preview lớn và gallery rộng hơn để mỗi game có cảm giác là một landing page riêng.
+        </p>
+      </div>
+
+      <div class="detail-info-grid" data-detail-info-grid></div>
+    </section>
+
+    <section class="container section" id="reviews">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">LOCAL REVIEWS</p>
+          <h2>Rating và review cho build này</h2>
+        </div>
+        <p class="section-text">
+          Bạn có thể chấm sao và để lại nhận xét local cho từng game. Tầng review này làm trang game sống hơn và giúp thư viện có chiều sâu hơn khi số game tăng mạnh.
+        </p>
+      </div>
+
+      <div class="review-shell review-shell--wide">
+        <article class="leaderboard-card review-panel">
+          <h3>Tổng quan rating</h3>
+          <div class="rating-summary" data-detail-rating-summary></div>
+          <form class="review-form" data-review-form>
+            <div class="review-form__head">
+              <span>Chấm sao cho game này</span>
+              <div class="star-picker" data-star-picker>
+                <button type="button" class="star-button" data-star="1">★</button>
+                <button type="button" class="star-button" data-star="2">★</button>
+                <button type="button" class="star-button" data-star="3">★</button>
+                <button type="button" class="star-button" data-star="4">★</button>
+                <button type="button" class="star-button" data-star="5">★</button>
+              </div>
+            </div>
+            <textarea rows="5" maxlength="240" placeholder="Ví dụ: gameplay nhanh, âm thanh đã hơn, màn chơi lớn nhìn sướng mắt..." data-review-input></textarea>
+            <div class="review-form__actions">
+              <button class="primary-button" type="submit">Lưu review local</button>
+              <span class="challenge-status" data-review-status>Chưa có review nào được gửi từ máy này.</span>
+            </div>
+          </form>
+        </article>
+
+        <article class="leaderboard-card review-panel">
+          <h3>Review gần đây</h3>
+          <div class="review-list" data-review-list></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    ĐÌNH KHÔI Arcade detail page • 16:9 stage • sound synth • copy link • local rating & review • related games.
+  </footer>
+
+  <script type="module" src="detail.js"></script>
+</body>
+</html>

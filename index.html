@@ -1,0 +1,345 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ĐÌNH KHÔI Arcade là portal game HTML5 16:9 với hơn 60 game, sound synth, BXH online-ready và trang chi tiết từng game.">
+  <title>ĐÌNH KHÔI Arcade | Portal Game 16:9</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-orb bg-orb--one"></div>
+  <div class="bg-orb bg-orb--two"></div>
+  <div class="bg-grid"></div>
+
+  <header class="hero hero--wide">
+    <nav class="topbar container">
+      <a class="brand" href="#top">
+        <span class="brand-mark">DK</span>
+        <span class="brand-copy">
+          <strong>ĐÌNH KHÔI Arcade</strong>
+          <small>Portal game 16:9 cảm hứng arcade hiện đại</small>
+        </span>
+      </a>
+
+      <div class="topbar-links">
+        <a href="#leaderboard">BXH</a>
+        <a href="#challenge">Challenge</a>
+        <a href="#library">Kho game</a>
+        <a href="#player">Chơi ngay</a>
+      </div>
+
+      <button class="secondary-button topbar-audio" type="button" data-audio-toggle>Âm thanh bật</button>
+    </nav>
+
+    <section id="top" class="container hero-grid hero-grid--wide">
+      <div class="hero-copy hero-copy--wide">
+        <p class="eyebrow">DINH KHOI ARCADE 4.0</p>
+        <h1>Web game 16:9, màn chơi lớn hơn, hơn 60 game playable, âm thanh synth và BXH nằm ở vị trí nổi bật nhất.</h1>
+        <p class="hero-text">
+          Bản này đẩy portal lên mạnh hơn nữa: thêm khoảng 30 game mới, bố cục rộng 16:9, player stage to hơn, brand đổi sang ĐÌNH KHÔI,
+          có online-ready leaderboard, sound effect tổng hợp, rating/review local và nhiều lớp khám phá để web nhìn như một platform game thật.
+        </p>
+
+        <div class="hero-actions">
+          <button class="primary-button" type="button" data-scroll="#leaderboard">Xem BXH trước</button>
+          <button class="secondary-button" type="button" data-scroll="#player">Mở màn chơi lớn</button>
+        </div>
+
+        <div class="hero-stats hero-stats--wide">
+          <article class="stat-card">
+            <span>Game playable</span>
+            <strong id="stat-total-games">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Thể loại</span>
+            <strong id="stat-total-genres">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Favorites</span>
+            <strong id="stat-favorites">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Challenge done</span>
+            <strong id="stat-challenge">0</strong>
+          </article>
+        </div>
+      </div>
+
+      <div class="hero-showcase">
+        <article class="showcase-panel showcase-panel--media showcase-panel--wide">
+          <span class="panel-kicker">16:9 GAMEPLAY PREVIEW</span>
+          <div class="showcase-preview showcase-preview--wide">
+            <canvas class="showcase-preview__canvas" data-hero-canvas width="1280" height="720"></canvas>
+          </div>
+          <div class="showcase-copy">
+            <h2 id="hero-highlight-title">Đang tải...</h2>
+            <p id="hero-highlight-text">Đang chuẩn bị spotlight game.</p>
+            <div class="panel-tags">
+              <span id="hero-highlight-genre">Action</span>
+              <span id="hero-highlight-difficulty">Arcade</span>
+              <span id="hero-highlight-release">Core line</span>
+            </div>
+          </div>
+        </article>
+
+        <div class="showcase-stack">
+          <article class="stack-card stack-card--teal">
+            <span>Daily challenge</span>
+            <strong id="hero-challenge-name">Đang tải...</strong>
+          </article>
+          <article class="stack-card stack-card--amber">
+            <span>Favorites local</span>
+            <strong id="hero-favorites-copy">0 game đã ghim</strong>
+          </article>
+          <article class="stack-card stack-card--coral">
+            <span>Total best local</span>
+            <strong id="hero-best-total">0 điểm tổng</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="container section section--leaderboard" id="leaderboard">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">BẢNG XẾP HẠNG</p>
+          <h2>BXH được ưu tiên lên trên cùng</h2>
+        </div>
+        <p class="section-text">
+          Portal giờ có cả BXH online-ready lẫn BXH local, để bạn vào web là thấy ngay động lực leo rank thay vì phải kéo xuống mới gặp.
+        </p>
+      </div>
+
+      <div class="leaderboard-trio">
+        <article class="leaderboard-card leaderboard-card--featured">
+          <h3>BXH online</h3>
+          <p class="challenge-status" data-online-status>Đang kết nối Firebase leaderboard...</p>
+          <div class="leaderboard-list" data-online-leaderboard></div>
+        </article>
+        <article class="leaderboard-card">
+          <h3>Top local machine</h3>
+          <div class="leaderboard-list" data-leaderboard-list></div>
+        </article>
+        <article class="leaderboard-card">
+          <h3>Portal meta</h3>
+          <div class="achievement-grid" data-meta-grid></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section" id="challenge">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">DAILY CHALLENGE</p>
+          <h2>Thử thách hôm nay</h2>
+        </div>
+        <p class="section-text">
+          Mỗi ngày portal sẽ chọn một game và target khác nhau. Đạt mốc điểm là badge local mở ngay và có thể đẩy kết quả lên BXH online nếu Firebase sẵn sàng.
+        </p>
+      </div>
+
+      <div class="challenge-grid">
+        <article class="challenge-card challenge-card--primary">
+          <span class="panel-kicker">Challenge live</span>
+          <h3 id="challenge-game">Đang tải challenge...</h3>
+          <p id="challenge-description" class="challenge-copy"></p>
+          <div class="challenge-badges">
+            <span class="badge-pill" id="challenge-target">Target</span>
+            <span class="badge-pill badge-pill--subtle" id="challenge-reward">Reward</span>
+          </div>
+          <div class="progress-track">
+            <span class="progress-fill" id="challenge-progress"></span>
+          </div>
+          <p class="challenge-status" id="challenge-status"></p>
+          <div class="challenge-actions">
+            <button class="primary-button challenge-play" type="button" data-play-challenge>Chơi challenge</button>
+            <button class="secondary-button" type="button" data-open-challenge-detail>Xem trang game</button>
+          </div>
+        </article>
+
+        <aside class="challenge-card">
+          <h3>Portal boosts</h3>
+          <div class="achievement-grid" data-achievement-grid></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container section" id="collections">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">SMART COLLECTIONS</p>
+          <h2>Bộ sưu tập arcade mới</h2>
+        </div>
+        <p class="section-text">
+          Spotlight, continue playing và favorite vẫn ở đây, nhưng bây giờ thư viện lớn hơn nhiều nên các bộ sưu tập này giúp bạn không bị lạc trong hàng chục game.
+        </p>
+      </div>
+
+      <div class="collection-grid collection-grid--wide">
+        <article class="collection-card">
+          <span>Spotlight picks</span>
+          <h3>Những game đang đáng bấm ngay</h3>
+          <div class="quick-picks" data-spotlight-list></div>
+        </article>
+        <article class="collection-card">
+          <span>Continue playing</span>
+          <h3>Quay lại các game bạn vừa đụng vào</h3>
+          <div class="continue-grid" data-recent-list></div>
+        </article>
+        <article class="collection-card">
+          <span>Favorites</span>
+          <h3>Kho game bạn đã ghim</h3>
+          <div class="quick-picks" data-favorite-list></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section" id="profile">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">PLAYER PROFILE</p>
+          <h2>Hồ sơ ĐÌNH KHÔI Arcade</h2>
+        </div>
+        <p class="section-text">
+          Portal tổng hợp cấp độ, streak, kiểu chơi, nickname BXH online và hoạt động gần đây để web có cảm giác là một platform có hồ sơ thật.
+        </p>
+      </div>
+
+      <div class="profile-shell profile-shell--wide">
+        <article class="collection-card profile-main">
+          <span>Player deck</span>
+          <h3 data-profile-title>Arcade Rookie</h3>
+          <p data-profile-summary>Đang tổng hợp chân dung người chơi.</p>
+          <div class="detail-chip-row" data-profile-chips></div>
+          <div class="progress-track">
+            <span class="progress-fill" data-profile-progress></span>
+          </div>
+          <p class="challenge-status" data-profile-progress-copy></p>
+
+          <div class="player-name-form">
+            <label class="search-box">
+              <span>Tên hiển thị trên BXH online</span>
+              <input type="text" maxlength="24" placeholder="Ví dụ: Dinh Khoi" data-player-name-input>
+            </label>
+            <button class="secondary-button" type="button" data-save-player-name>Lưu tên BXH</button>
+          </div>
+          <p class="challenge-status" data-player-name-status>Tên này sẽ dùng khi đẩy điểm lên leaderboard online.</p>
+        </article>
+
+        <article class="leaderboard-card profile-feed-card">
+          <h3>Hoạt động gần đây</h3>
+          <div class="activity-feed" data-profile-activity></div>
+        </article>
+      </div>
+
+      <div class="profile-card-grid" data-profile-metrics></div>
+    </section>
+
+    <section class="container section" id="library">
+      <div class="section-heading section-heading--actions">
+        <div>
+          <p class="section-kicker">GAME LIBRARY</p>
+          <h2>Kho game mở rộng với hơn 60 game</h2>
+        </div>
+        <p class="section-text">
+          Có sort theo đề xuất, độ hot, rating local, best score và A-Z để portal vẫn dễ khám phá dù số game đã tăng rất mạnh.
+        </p>
+      </div>
+
+      <div class="toolbar toolbar--discover">
+        <label class="search-box">
+          <span>Tìm theo tên, genre hoặc engine</span>
+          <input type="search" placeholder="Ví dụ: snake, puzzle, typing..." data-search-input>
+        </label>
+        <label class="sort-box">
+          <span>Sắp xếp</span>
+          <select data-sort-select>
+            <option value="recommended">Đề xuất cho bạn</option>
+            <option value="popular">Chơi nhiều nhất</option>
+            <option value="rated">Rating cao nhất</option>
+            <option value="best-score">Best score của bạn</option>
+            <option value="newest">Bản mới nhất</option>
+            <option value="az">A-Z</option>
+          </select>
+        </label>
+        <div class="genre-chips" data-genre-chips></div>
+      </div>
+
+      <div class="game-grid game-grid--wide" data-game-grid></div>
+      <p class="empty-state" data-empty-state hidden>Không tìm thấy game khớp bộ lọc hiện tại.</p>
+    </section>
+
+    <section class="container section" id="player">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">LIVE PLAYER</p>
+          <h2 data-player-title>Đang tải game...</h2>
+        </div>
+        <p class="section-text" data-player-summary>Đang chuẩn bị stage chơi.</p>
+      </div>
+
+      <div class="player-shell player-shell--wide" data-player-shell>
+        <div class="player-stage-wrap">
+          <div class="player-meta">
+            <article class="meta-card">
+              <span>Điểm hiện tại</span>
+              <strong data-current-score>0</strong>
+            </article>
+            <article class="meta-card">
+              <span>Best local</span>
+              <strong data-best-score>0</strong>
+            </article>
+            <article class="meta-card">
+              <span>Lượt chơi</span>
+              <strong data-play-count>0</strong>
+            </article>
+            <article class="meta-card">
+              <span>Local rating</span>
+              <strong data-player-rating>0.0</strong>
+            </article>
+            <article class="meta-card">
+              <span>Release</span>
+              <strong data-release>Core line</strong>
+            </article>
+          </div>
+
+          <div class="player-actions">
+            <button class="secondary-button" type="button" data-player-theater>Mở 16:9 lớn</button>
+            <button class="secondary-button" type="button" data-player-detail>Trang chi tiết</button>
+            <button class="secondary-button" type="button" data-player-random>Random game</button>
+          </div>
+
+          <div class="player-stage player-stage--wide" data-player-root></div>
+        </div>
+
+        <aside class="player-sidebar">
+          <article class="sidebar-card">
+            <h3>Điều khiển</h3>
+            <ul class="control-list" data-controls-list></ul>
+          </article>
+          <article class="sidebar-card">
+            <h3>Tính năng</h3>
+            <div data-features-list></div>
+          </article>
+          <article class="sidebar-card">
+            <h3>Cùng gu với game này</h3>
+            <div class="recent-list" data-related-list></div>
+          </article>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    ĐÌNH KHÔI Arcade • portal 16:9 • màn chơi lớn • sound synth • online-ready leaderboard • hơn 60 game playable.
+  </footer>
+
+  <script type="module" src="portal.js"></script>
+</body>
+</html>
